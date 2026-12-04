@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Map GEO Verificação Topológica</title>
 <meta name="app-name" content="Map GEO Verificação Topológica">
-<meta name="app-version" content="0.0.107">
+<meta name="app-version" content="0.0.108">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bg:#f4f6f8;--pn:#fff;--tx:#1d2733;--mt:#6a7684;--bd:#d9dfe6;--ac:#0f6e56;--ac2:#e8f4f0;--er:#c0392b;--wn:#c77d0a;--ok:#1e8449}
@@ -221,7 +221,7 @@ tr.row{transition:background .15s}
 <header id="hdr">
   <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZzMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNjAiIHkxPSI2MCIgeDI9IjQ1MiIgeTI9IjQ1MiI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMzRkM2EwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmZhNmUwIi8+PC9saW5lYXJHcmFkaWVudD48bWFzayBpZD0ibTMiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjAiIHk9IjAiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjM1MiIgY3k9IjM1MiIgcj0iMTAwIiBmaWxsPSIjMDAwIi8+PC9tYXNrPjwvZGVmcz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGEwYTBhIiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIG1hc2s9InVybCgjbTMpIj48cGF0aCBkPSJNMjM2IDYyIEwzOTYgMTM4IEwyMzYgMjE0IEw3NiAxMzggWiIvPjxwYXRoIGQ9Ik03NiAyMDYgTDIzNiAyODIgTDM5NiAyMDYiLz48cGF0aCBkPSJNNzYgMjc0IEwyMzYgMzUwIEwzOTYgMjc0Ii8+PC9nPjxjaXJjbGUgY3g9IjM1MiIgY3k9IjM1MiIgcj0iNzYiLz48bGluZSB4MT0iNDA2IiB5MT0iNDA2IiB4Mj0iNDU0IiB5Mj0iNDU0IiBzdHJva2Utd2lkdGg9IjI2Ii8+PHBhdGggZD0iTTMzMS44NCAzNTYgTDM0Ni45NiAzNzEuOTYgTDM3My44NCAzMzguMzYiLz48L2c+PC9zdmc+" alt="" width="40" height="40">
   <h1>Map GEO Verificação Topológica</h1>
-  <button class="ver" id="verBtn" title="Histórico de versões">v0.0.107</button>
+  <button class="ver" id="verBtn" title="Histórico de versões">v0.0.108</button>
   <span id="procAviso" class="procav" style="display:none">⚠ Arquivo processado em edição</span>
   <span class="sp"></span>
   <select id="layoutSel" title="Layout"><option value="F">Layout: Painel GIS</option><option value="E">Layout: GIS desktop</option><option value="B">Layout: Assistente</option><option value="D">Layout: Painel de resultados</option></select>
@@ -280,6 +280,7 @@ tr.row{transition:background .15s}
   <div class="row2"><label>RIO_ATE_10 (m)<input id="apR10" type="number" min="0" step="1" value="30"></label><label>RIO_10_A_50 (m)<input id="apR50" type="number" min="0" step="1" value="50"></label><label>NASCENTE raio (m)<input id="apNas" type="number" min="0" step="1" value="50"></label></div>
   <div class="row2" style="margin-top:6px"><label>RESERVATORIO_ARTIFICIAL (m)<input id="apRes" type="number" min="0" step="1" value="30"></label><label>…só com área acima de (ha)<input id="apResMin" type="number" min="0" step="0.1" value="1"></label><label>VEREDA (m)<input id="apVer" type="number" min="0" step="1" value="50"></label></div>
   <input id="apDec" type="hidden" value="0">
+  <label class="empty" style="display:block;margin-top:8px"><input type="checkbox" id="atpAgua" checked style="width:auto"> Descontar as massas d'água (rios, LAGOA_NATURAL e RESERVATORIO_ARTIFICIAL) da ATP no quadro de tipologia</label>
   <label class="empty" style="display:block;margin-top:8px"><input type="checkbox" id="apSub" checked style="width:auto"> Descontar o corpo d'água (polígono do rio) da faixa de APP</label>
   <div id="apSt" class="empty">Aguardando camadas.</div>
   <div id="apOut"></div>
@@ -311,8 +312,9 @@ tr.row{transition:background .15s}
 <script>
 "use strict";
 /* ============ VERSÃO ============ */
-const APP_VERSION = "0.0.107";
+const APP_VERSION = "0.0.108";
 const CHANGELOG = [
+  {v:"0.0.108", d:"2026-12-04", t:["ATP e AIR líquidas: a ATP passa a ser a ATP líquida, sem as massas d'água (rios, LAGOA_NATURAL e RESERVATORIO_ARTIFICIAL), como no SIMCAR. Afeta ATP total, ATP por tipologia, percentual e ARL exigida. Opção desmarcável nas configurações.","AIR e ATP: ATP − massas d\'água = área e AIR − massas d\'água = área (lista de camadas, tipologia e regra AIR-02). A AIR líquida tem que fechar com AVN + AUAS + AREA_CONSOLIDADA."]},
   {v:"0.0.107", d:"2026-11-24", t:["AIR-02: novo campo \"Tolerância da soma da AIR (ha)\" (padrão 0,0010 ha = 10 m²). A soma de várias interseções acumula diferenças de poucos m², que não são erro."]},
   {v:"0.0.106", d:"2026-11-23", t:["ARU-01 (AREA_USO_RESTRITO): removida a exigência de estar completamente contida por AVN, AUAS ou AREA_CONSOLIDADA."]},
   {v:"0.0.105", d:"2026-11-23", t:["AIR-02: a hidrografia da soma passa a incluir LAGOA_NATURAL e RESERVATORIO_ARTIFICIAL (o reservatório com BARRAMENTO = N não entra, pois já está em AUAS/AREA_CONSOLIDADA)."]},
@@ -626,13 +628,16 @@ const RULES = [
   },
   {
     id:"AIR-02", nome:"AIR: soma das áreas",
-    desc:"A soma das áreas de AVN, AUAS, AREA_CONSOLIDADA e hidrografias (rios, LAGOA_NATURAL e RESERVATORIO_ARTIFICIAL com BARRAMENTO = S) dentro de cada AIR deve corresponder à área total da AIR.",
+    desc:"AIR líquida (AIR menos as massas d'água: rios, LAGOA_NATURAL e RESERVATORIO_ARTIFICIAL) deve corresponder à soma de AVN, AUAS e AREA_CONSOLIDADA. Com a opção de descontar desmarcada, a hidrografia entra na soma.",
     on:true,
     async run(ctx){
-      const out=[], camadas=["AVN","AUAS","AREA_CONSOLIDADA",...RIOS,"LAGOA_NATURAL","RESERVATORIO_ARTIFICIAL"];
-      for(const a of H.feats(ctx,"AIR")){
+      const out=[], liq=$("atpAgua").checked;
+      const camadas=liq?["AVN","AUAS","AREA_CONSOLIDADA"]:["AVN","AUAS","AREA_CONSOLIDADA",...RIOS,"LAGOA_NATURAL","RESERVATORIO_ARTIFICIAL"];
+      for(const a0 of H.feats(ctx,"AIR")){
         await H.tick();
-        const p=a.properties||{}; let soma=0;
+        // AIR líquida (sem massas d'água) = AVN + AUAS + AREA_CONSOLIDADA
+        const a=liq?netAgua(a0,ctx.layers):a0; if(!a) continue;
+        const p=a0.properties||{}; let soma=0;
         for(const c of camadas) for(const f of H.feats(ctx,c)){
           // reservatório sem barramento (N) já está dentro de AUAS/AREA_CONSOLIDADA: não soma de novo
           if(c==="RESERVATORIO_ARTIFICIAL"&&(f.properties||{}).BARRAMENTO==="N") continue;
@@ -640,7 +645,7 @@ const RULES = [
         }
         const dif=AREA(a)-soma;
         if(Math.abs(dif)>(ctx.tolAir!=null?ctx.tolAir:ctx.tol))
-          out.push({camada:"AIR",fid:H.id(a),msg:`A soma das áreas de AVN, AUAS, Área Consolidada e Hidrografia não corresponde à área total da AIR de tipo '${p.TIPO}' e identificação '${p.IDENTIFIC}'.`,area:Math.abs(dif),sev:"erro",geom:a.geometry});
+          out.push({camada:"AIR",fid:H.id(a0),msg:`A soma das áreas de AVN, AUAS, Área Consolidada e Hidrografia não corresponde à área total da AIR de tipo '${p.TIPO}' e identificação '${p.IDENTIFIC}'.`,area:Math.abs(dif),sev:"erro",geom:a0.geometry});
       }
       return out;
     }
@@ -1490,6 +1495,21 @@ function fit(){
 
 /* ============ INTERFACE ============ */
 const HIDRO=["RIO_ATE_10","RIO_10_A_50","RIO_50_A_200","RIO_200_A_600","RIO_ACIMA_600","LAGOA_NATURAL","RESERVATORIO_ARTIFICIAL"];
+// feição sem as massas d'água (rios, lagoa e reservatório): ATP e AIR líquidas, como no SIMCAR
+const AGUA_L=["RIO_ATE_10","RIO_10_A_50","RIO_50_A_200","RIO_200_A_600","RIO_ACIMA_600","LAGOA_NATURAL","RESERVATORIO_ARTIFICIAL"];
+const NETC=new WeakMap();
+function netAgua(f,layers){
+  const ws=AGUA_L.flatMap(n=>layers[n]?layers[n].fc.features.filter(w=>w.geometry):[]);
+  if(!ws.length) return f;
+  const k=AGUA_L.map(n=>layers[n]?layers[n].ver:0).join(",");
+  const c=NETC.get(f); if(c&&c.k===k) return c.g;
+  let g=f;
+  for(const w of ws){
+    if(!g) break; if(H.disj(g,w)) continue;
+    try{ const d=turf.difference(turf.featureCollection([g,w])); g=d?{...d,properties:f.properties,_i:f._i}:null; }catch(e){}
+  }
+  NETC.set(f,{k,g}); return g;
+}
 const ATPF=()=>LAYERS.ATP?LAYERS.ATP.fc.features.filter(f=>f.geometry):[];
 function renderLayers(){
   const names=Object.keys(LAYERS).sort();
@@ -1501,10 +1521,11 @@ function renderLayers(){
       let t=0, naAtp=hid&&atp.length;
       l.fc.features.forEach(f=>{
         if(!f.geometry) return;
+        if((n==="ATP"||n==="AIR")&&$("atpAgua").checked){ t+=AREA(netAgua(f,LAYERS)); return; }
         if(!naAtp){ t+=AREA(f); return; }
         for(const a of atp){ if(H.disj(f,a)) continue; try{ const i=turf.intersect(turf.featureCollection([f,a])); if(i) t+=AREA(i); }catch(e){} }
       });
-      const tip=hid?(naAtp?"Área contida na ATP":"ATP não carregada: área total da camada"):"Área total da camada";
+      const tip=hid?(naAtp?"Área contida na ATP":"ATP não carregada: área total da camada"):((n==="ATP"||n==="AIR")&&$("atpAgua").checked?"Área líquida: sem as massas d'água":"Área total da camada");
       ha=`<span class="c ha" title="${tip}">${(t/10000).toLocaleString("pt-BR",{minimumFractionDigits:4,maximumFractionDigits:4})} ha${naAtp?' <small>ATP</small>':""}</span>`; }catch(e){} }
     return `<div class="lyr"><span class="sw" style="background:${l.color}"></span><span class="n" title="${n}">${n}</span>${k}<span class="c">${l.fc.features.length} reg.</span>${ha}</div>`;
   }).join(""):'<div class="empty">Nenhuma camada carregada.</div>';
@@ -1523,7 +1544,7 @@ async function run(){
   RESULTS=[]; RAN=new Set(sel);
   const ctx={layers:LAYERS,dict:DICT,get:n=>LAYERS[n],tol:Math.max(0,parseFloat($("tol").value)||0),wtol:Math.max(0,parseFloat($("wtol").value)||0),vtol:Math.max(0,parseFloat($("vtol").value)||0),tolAir:Math.max(0,parseFloat($("tolAir").value)||0)*10000};
   H.W=ctx.wtol; H.T=ctx.tol;
-  const par=[ctx.tol,ctx.wtol,ctx.vtol,ctx.tolAir,AK()].join("|");
+  const par=[ctx.tol,ctx.wtol,ctx.vtol,ctx.tolAir,AK(),$("atpAgua").checked].join("|");
   for(const r of RULES) if(sel.has(r.id)){
     const c=RC[r.id], nomes=Object.keys(LAYERS).sort().join(",");
     if(c&&c.par===par&&Object.keys(c.v).every(n=>lver(n)===c.v[n])&&(!c.all||c.nomes===nomes)&&(!r.usaApp||c.av===APPG.ver)){ c.res.forEach(x=>RESULTS.push({regra:r.id,...x})); continue; }
@@ -1714,7 +1735,7 @@ function compRender(){
 }
 $("compBtn").onclick=()=>{ compRender(); $("dlgComp").classList.add("on"); };
 
-["apR10","apR50","apNas","apRes","apResMin","apVer","apDec","apSub"].forEach(i=>$(i).oninput=$(i).onchange=appAuto);
+["apR10","apR50","apNas","apRes","apResMin","apVer","apDec","apSub","atpAgua"].forEach(i=>$(i).oninput=$(i).onchange=appAuto);
 
 /* ============ FAIXA DE QUANTITATIVOS (barra de ferramentas) ============ */
 let QAU=null;
@@ -1916,11 +1937,15 @@ async function tipRunCore(){
     await H.tick();
   }
   const atpF=H.feats({layers:LAYERS},"ATP"); let totA={}, totAtp=0;
-  const ka=[lver("ATP"),fld,tol,AK()].join("|");
+  const desc=$("atpAgua").checked, AGUA=[...RIOS,"LAGOA_NATURAL","RESERVATORIO_ARTIFICIAL"];
+  const ka=[lver("ATP"),fld,tol,AK(),desc,...AGUA.map(n=>lver(n))].join("|");
   if(TIPA&&TIPA.fc===TIP.fc&&TIPA.k===ka){ totA=TIPA.totA; totAtp=TIPA.totAtp; falhas+=TIPA.fl; }
   else{
     let fl=0;
-    for(const f of atpF){
+    for(const f0 of atpF){
+      // ATP líquida: tira as massas d'água (o SIMCAR as desconsidera no cálculo da ATP)
+      const f=desc?netAgua(f0,LAYERS):f0;
+      if(!f) continue;
       const a0=AREA(f); totAtp+=a0; let soma=0;
       for(const t of T){
         if(H.disj(f,t)) continue;
