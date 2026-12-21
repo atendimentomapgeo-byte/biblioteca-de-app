@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Map GEO Plano de Voo</title>
+<meta name="version" content="1.0.0">
+<meta name="description" content="Planejamento de voo de drone para ortomosaico — gera missões compatíveis com o Litchi (CSV) a partir do GSD e da sobreposição">
+<meta name="theme-color" content="#10151c">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%20fill=%22none%22%20stroke=%22%23000000%22%20stroke-width=%223.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%2214%22%20cy=%2214%22%20r=%228%22/%3E%3Ccircle%20cx=%2250%22%20cy=%2214%22%20r=%228%22/%3E%3Ccircle%20cx=%2214%22%20cy=%2250%22%20r=%228%22/%3E%3Ccircle%20cx=%2250%22%20cy=%2250%22%20r=%228%22/%3E%3Cpath%20d=%22M20%2020l8%208M44%2020l-8%208M20%2044l8-8M44%2044l-8-8%22/%3E%3Crect%20x=%2225%22%20y=%2225%22%20width=%2214%22%20height=%2214%22%20rx=%223%22/%3E%3Cpath%20d=%22M32%2025v-7%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%20fill=%22none%22%20stroke=%22%23000000%22%20stroke-width=%223.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%2214%22%20cy=%2214%22%20r=%228%22/%3E%3Ccircle%20cx=%2250%22%20cy=%2214%22%20r=%228%22/%3E%3Ccircle%20cx=%2214%22%20cy=%2250%22%20r=%228%22/%3E%3Ccircle%20cx=%2250%22%20cy=%2250%22%20r=%228%22/%3E%3Cpath%20d=%22M20%2020l8%208M44%2020l-8%208M20%2044l8-8M44%2044l-8-8%22/%3E%3Crect%20x=%2225%22%20y=%2225%22%20width=%2214%22%20height=%2214%22%20rx=%223%22/%3E%3Cpath%20d=%22M32%2025v-7%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <style>
@@ -193,9 +198,9 @@ label.ck{display:flex;align-items:center;color:var(--tx);font-size:11.5px;margin
 </style>
 </head>
 <body>
-<div id="app" data-layout="1" data-act="params">
+<div id="app" data-layout="2" data-act="params">
 <aside id="side">
-  <header><h1>Map GEO <span>Plano de Voo</span></h1><p>Planejamento de missões para drone · exporta CSV do Litchi</p></header>
+  <header><h1>Map GEO <span>Plano de Voo</span> <em id="appver" style="font-style:normal;font-size:10px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:1px 7px;vertical-align:middle">v1.0.0</em></h1><p>Planejamento de missões para drone · exporta CSV do Litchi</p></header>
   
     <div class="tabs"><button id="tabMap" class="on">Mapeamento</button><button id="tabOrb">Órbita (POI)</button></div>
   <div id="sum"></div><div id="navSide"></div>
@@ -297,7 +302,9 @@ label.ck{display:flex;align-items:center;color:var(--tx);font-size:11.5px;margin
 </div>
 
 <script>
+const APP_VERSION='1.0.0';
 const $=id=>document.getElementById(id);
+$('appver').textContent='v'+APP_VERSION;
 const R2D=180/Math.PI,D2R=Math.PI/180;
 const COLORS=['#ff7a1a','#00b4d8','#7bd389','#f7c948','#c77dff','#ff5d8f','#4cc9f0','#b5e48c'];
 const CAMS={
@@ -1103,7 +1110,7 @@ $('bSim').onclick=()=>simOpen?simClosePanel():simOpenPanel();
 $('wToggle').onclick=()=>$('dock').classList.toggle('showw');
 document.querySelectorAll('.p').forEach(el=>{el.addEventListener('input',schedule);el.addEventListener('change',schedule);});
 camSel.value='mavic3';applyCam();
-applyLayout((location.hash.match(/layout=(\d+)/)||[])[1]||1);
+applyLayout((location.hash.match(/layout=(\d+)/)||[])[1]||2);
 hint();recompute();
 </script>
 </body>
