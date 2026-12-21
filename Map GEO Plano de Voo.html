@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Map GEO Plano de Voo</title>
-<meta name="version" content="1.0.0">
+<meta name="version" content="1.0.1">
 <meta name="description" content="Planejamento de voo de drone para ortomosaico — gera missões compatíveis com o Litchi (CSV) a partir do GSD e da sobreposição">
 <meta name="theme-color" content="#10151c">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%20fill=%22none%22%20stroke=%22%23000000%22%20stroke-width=%223.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Ccircle%20cx=%2214%22%20cy=%2214%22%20r=%228%22/%3E%3Ccircle%20cx=%2250%22%20cy=%2214%22%20r=%228%22/%3E%3Ccircle%20cx=%2214%22%20cy=%2250%22%20r=%228%22/%3E%3Ccircle%20cx=%2250%22%20cy=%2250%22%20r=%228%22/%3E%3Cpath%20d=%22M20%2020l8%208M44%2020l-8%208M20%2044l8-8M44%2044l-8-8%22/%3E%3Crect%20x=%2225%22%20y=%2225%22%20width=%2214%22%20height=%2214%22%20rx=%223%22/%3E%3Cpath%20d=%22M32%2025v-7%22/%3E%3C/svg%3E">
@@ -60,6 +60,7 @@ label.ck{display:flex;align-items:center;color:var(--tx);font-size:11.5px;margin
 #dock.showw #warns{display:block}
 .vtx{width:14px;height:14px;border-radius:50%;background:#ffd23f;border:2px solid #111;box-shadow:0 0 0 1px #ffd23f}
 .mk{background:var(--ac);color:#111;font-weight:700;font-size:11px;padding:1px 6px;border-radius:10px;border:1px solid #111;white-space:nowrap;width:max-content}
+#hint{display:none!important}
 /* ===== 10 layouts ===== */
 #sum,#navSide,#navb,#rail,#navTop,#sArea{display:none}
 .nb{padding:6px 10px;border:1px solid var(--line);background:var(--panel2);color:var(--tx);border-radius:6px;cursor:pointer;font-weight:600;font-size:12px}
@@ -200,7 +201,7 @@ label.ck{display:flex;align-items:center;color:var(--tx);font-size:11.5px;margin
 <body>
 <div id="app" data-layout="2" data-act="params">
 <aside id="side">
-  <header><h1>Map GEO <span>Plano de Voo</span> <em id="appver" style="font-style:normal;font-size:10px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:1px 7px;vertical-align:middle">v1.0.0</em></h1><p>Planejamento de missões para drone · exporta CSV do Litchi</p></header>
+  <header><h1>Map GEO <span>Plano de Voo</span> <em id="appver" style="font-style:normal;font-size:10px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:1px 7px;vertical-align:middle">v1.0.1</em></h1><p>Planejamento de missões para drone · exporta CSV do Litchi</p></header>
   
     <div class="tabs"><button id="tabMap" class="on">Mapeamento</button><button id="tabOrb">Órbita (POI)</button></div>
   <div id="sum"></div><div id="navSide"></div>
@@ -302,7 +303,7 @@ label.ck{display:flex;align-items:center;color:var(--tx);font-size:11.5px;margin
 </div>
 
 <script>
-const APP_VERSION='1.0.0';
+const APP_VERSION='1.0.1';
 const $=id=>document.getElementById(id);
 $('appver').textContent='v'+APP_VERSION;
 const R2D=180/Math.PI,D2R=Math.PI/180;
